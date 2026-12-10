@@ -1,0 +1,72 @@
+[
+    {
+        "codigo": "P0025",
+        "nombre": "Pikachu",
+        "tipo": "Electrico",
+        "nivel": 15,
+        "ataque": 55
+    },
+    {
+        "codigo": "P0004",
+        "nombre": "Charmander",
+        "tipo": "Fuego",
+        "nivel": 20,
+        "ataque": 52
+    },
+    {
+        "codigo": "P0007",
+        "nombre": "Squirtle",
+        "tipo": "Agua",
+        "nivel": 18,
+        "ataque": 48
+    },
+    {
+        "codigo": "P0001",
+        "nombre": "Bulbasaur",
+        "tipo": "Planta",
+        "nivel": 16,
+        "ataque": 49
+    },
+    {
+        "codigo": "P0094",
+        "nombre": "Gengar",
+        "tipo": "Fantasma",
+        "nivel": 45,
+        "ataque": 65
+    },
+    {
+        "codigo": "P0149",
+        "nombre": "Dragonite",
+        "tipo": "Dragon",
+        "nivel": 60,
+        "ataque": 134
+    },
+    {
+        "codigo": "P0133",
+        "nombre": "Eevee",
+        "tipo": "Normal",
+        "nivel": 12,
+        "ataque": 55
+    },
+    {
+        "codigo": "P0143",
+        "nombre": "Snorlax",
+        "tipo": "Normal",
+        "nivel": 40,
+        "ataque": 110
+    },
+    {
+        "codigo": "P0150",
+        "nombre": "Mewtwo",
+        "tipo": "Psiquico",
+        "nivel": 70,
+        "ataque": 110
+    },
+    {
+        "codigo": "P0448",
+        "nombre": "Lucario",
+        "tipo": "Lucha",
+        "nivel": 50,
+        "ataque": 110
+    }
+]
