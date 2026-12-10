@@ -1,0 +1,4 @@
+P23;Paracetamol Forte;BAYER;2.50;20
+I24;Ibuprofeno;GENFAR;3.50;30
+A25;Acetaminofen;MK;1.50;15
+L26;Loratadina;GENFAR;4.50;25
