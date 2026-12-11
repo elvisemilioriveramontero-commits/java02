@@ -1,0 +1,30 @@
+[
+    {
+        "codigo": "P23",
+        "nombre": "Paracetamol Forte",
+        "laboratorio": "BAYER",
+        "precio": 2.50,
+        "cantidad": 20
+    },
+    {
+        "codigo": "I24",
+        "nombre": "Ibuprofeno",
+        "laboratorio": "GENFAR",
+        "precio": 3.50,
+        "cantidad": 30
+    },
+    {
+        "codigo": "A25",
+        "nombre": "Acetaminofen",
+        "laboratorio": "MK",
+        "precio": 1.50,
+        "cantidad": 15
+    },
+    {
+        "codigo": "L26",
+        "nombre": "Loratadina",
+        "laboratorio": "GENFAR",
+        "precio": 4.50,
+        "cantidad": 25
+    }
+]
