@@ -1,25 +1,62 @@
 package vic;
 
-import com.google.gson.Gson;
-import java.io.FileReader;
-import java.io.IOException;
+import java.util.List;
 
-public class App {
+public class App
+{
+    public static void main(String[] args)
+    {
+        SalidaPokemon salida = new SalidaConsola();
 
-    public static void main(String[] args) {
-
-        Gson gson = new Gson();
-
-        try (FileReader lector = new FileReader("pokemon.json")) {
-
-            Pokemon[] pokemones = gson.fromJson(lector, Pokemon[].class);
-
-            for (Pokemon pokemon : pokemones) {
-                System.out.println(pokemon);
+        try
+        {
+            if (args.length != 2)
+            {
+                throw new PokemonException(
+                    "Se requiere el nombre del archivo "
+                    + "y su tipo (TXT o JSON)");
             }
 
-        } catch (IOException e) {
-            System.out.println("Error al leer el JSON");
+            String nombreArchivo = args[0];
+            String tipoArchivo = args[1];
+
+            salida = SelectorSalida.seleccionar();
+
+            LectorPokemon lector;
+
+            if (tipoArchivo.equalsIgnoreCase("TXT"))
+            {
+                lector = new LectorTXT();
+            }
+            else if (tipoArchivo.equalsIgnoreCase("JSON"))
+            {
+                lector = new LectorJSON();
+            }
+            else
+            {
+                throw new PokemonException(
+                    "Tipo de archivo no soportado");
+            }
+
+            List<Pokemon> pokemones =
+                lector.leer(nombreArchivo);
+
+            salida.mostrar(pokemones);
+        }
+        catch (Exception e)
+        {
+            try
+            {
+                salida.mostrarError(e.getMessage());
+            }
+            catch (Exception errorSalida)
+            {
+                new SalidaConsola().mostrarError(
+                    "No se pudo utilizar el medio de salida: "
+                    + errorSalida.getMessage()
+                    + ". Error original: "
+                    + e.getMessage());
+            }
         }
     }
 }
