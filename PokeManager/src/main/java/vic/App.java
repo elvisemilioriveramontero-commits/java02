@@ -1,61 +1,40 @@
 package vic;
 
+import vic.dominio.Pokemon;
+import vic.dominio.Configuracion;
+import vic.aplicacion.ConfiguracionFactory;
+import vic.aplicacion.PokemonRepositorioFactory;
+import vic.aplicacion.PokemonSalidaFactory;
+import vic.infraestructura.LectorPokemon;
+import vic.presentacion.SalidaPokemon;
+import vic.presentacion.SalidaConsola;
+
 import java.util.List;
 
-public class App
-{
-    public static void main(String[] args)
-    {
+public class App{
+    public static void main(String[] args){
+
         SalidaPokemon salida = new SalidaConsola();
 
-        try
-        {
-            if (args.length != 2)
-            {
-                throw new PokemonException(
-                    "Se requiere el nombre del archivo "
-                    + "y su tipo (TXT o JSON)");
-            }
+        try{
+            Configuracion config = ConfiguracionFactory.get();
 
-            String nombreArchivo = args[0];
-            String tipoArchivo = args[1];
+            String tipoArchivo = config.getTipoArchivo();
+            String nombreArchivo = config.getNombreArchivo();
 
-            salida = SelectorSalida.seleccionar();
+            salida = PokemonSalidaFactory.get(config);
 
-            LectorPokemon lector;
+            LectorPokemon repo = PokemonRepositorioFactory.get(tipoArchivo);
 
-            if (tipoArchivo.equalsIgnoreCase("TXT"))
-            {
-                lector = new LectorTXT();
-            }
-            else if (tipoArchivo.equalsIgnoreCase("JSON"))
-            {
-                lector = new LectorJSON();
-            }
-            else
-            {
-                throw new PokemonException(
-                    "Tipo de archivo no soportado");
-            }
+            List<Pokemon> lista = repo.leer(nombreArchivo);
 
-            List<Pokemon> pokemones =
-                lector.leer(nombreArchivo);
+            salida.mostrar(lista);
 
-            salida.mostrar(pokemones);
-        }
-        catch (Exception e)
-        {
-            try
-            {
+        }catch(Exception e){
+            try{
                 salida.mostrarError(e.getMessage());
-            }
-            catch (Exception errorSalida)
-            {
-                new SalidaConsola().mostrarError(
-                    "No se pudo utilizar el medio de salida: "
-                    + errorSalida.getMessage()
-                    + ". Error original: "
-                    + e.getMessage());
+            }catch(Exception errorSalida){
+                System.err.println(errorSalida.getMessage());
             }
         }
     }

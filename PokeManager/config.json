@@ -1,0 +1,9 @@
+[
+    {
+        "tipoArchivo": "JSON",
+        "nombreArchivo": "pokemon.json",
+        "tipoSalida": "HTML",
+        "nombreArchivoHTML": "resultado.html",
+        "nombrePlantillaHTML": "plantillaHTML.txt"
+    }
+]

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>PokeManager</title>
+</head>
+<body>
+
+    <h1>Lista de Pokemon</h1>
+
+    </ListaPokemon>
+
+</body>
+</html>

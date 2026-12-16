@@ -1,4 +1,7 @@
-package vic;
+package vic.aplicacion;
+import vic.dominio.*;
+import vic.infraestructura.*;
+import vic.presentacion.*;
 
 public class ValidadorPokemon
 {

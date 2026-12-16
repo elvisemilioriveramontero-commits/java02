@@ -1,4 +1,7 @@
-package vic;
+package vic.presentacion;
+import vic.dominio.*;
+import vic.aplicacion.*;
+import vic.infraestructura.*;
 
 import java.util.List;
 import java.nio.file.Files;
