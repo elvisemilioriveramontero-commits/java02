@@ -1,8 +1,8 @@
 [
     {
-        "tipoArchivo": "JSON",
-        "nombreArchivo": "pokemon.json",
-        "tipoSalida": "HTML",
+        "tipoArchivo": "TXT",
+        "nombreArchivo": "pokemon.txt",
+        "tipoSalida": "CONSOLA",
         "nombreArchivoHTML": "resultado.html",
         "nombrePlantillaHTML": "plantillaHTML.txt"
     }
