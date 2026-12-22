@@ -5,12 +5,13 @@ import vic.presentacion.SalidaPokemon;
 import vic.presentacion.SalidaConsola;
 import vic.presentacion.SalidaHTML;
 import vic.presentacion.SalidaLog;
+import vic.presentacion.PokemonVentana;
 
-public class PokemonSalidaFactory{
+public class PokemonSalidaFactory {
 
-    public static SalidaPokemon get(Configuracion config){
+    public static SalidaPokemon get(Configuracion config) {
 
-        switch(config.getTipoSalida()){
+        switch (config.getTipoSalida()) {
 
             case "CONSOLA" -> {
                 return new SalidaConsola();
@@ -27,8 +28,14 @@ public class PokemonSalidaFactory{
                 return new SalidaLog();
             }
 
+            case "VENTANA" -> {
+                return new PokemonVentana();
+            }
+
             default -> {
-                throw new RuntimeException("Error al crear la salida");
+                throw new RuntimeException(
+                    "Error al crear la salida"
+                );
             }
         }
     }

@@ -1,9 +1,12 @@
 [
     {
-        "tipoArchivo": "TXT",
+        "tipoEntrada": "DB",
         "nombreArchivo": "pokemon.txt",
-        "tipoSalida": "CONSOLA",
+        "tipoSalida": "VENTANA",
         "nombreArchivoHTML": "resultado.html",
-        "nombrePlantillaHTML": "plantillaHTML.txt"
+        "nombrePlantillaHTML": "plantillaHTML.txt",
+        "DB_Database": "jdbc:mysql://localhost:3309/pokemanagerdb",
+        "DB_User": "admin",
+        "DB_Password": "admin"
     }
 ]
