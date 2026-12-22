@@ -1,0 +1,8 @@
+target/
+*.class
+config.json
+configuracion.json
+compose.yml
+docker/
+farmaciabd.sql
+salida.html

@@ -5,32 +5,61 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import com.google.gson.*;
 
-public class ConfiguracionFactory{
+public class ConfiguracionFactory {
 
-    public static Configuracion get(){
-        try{
-            String contenido = Files.readString(Path.of("config.json"));
-            JsonArray datos = JsonParser.parseString(contenido).getAsJsonArray();
+    public static Configuracion get() {
 
-            for(JsonElement elemento : datos){
-                JsonObject campos = elemento.getAsJsonObject();
+        try {
 
-                Configuracion config = new Configuracion(
-                    campos.get("tipoArchivo").getAsString(),
-                    campos.get("nombreArchivo").getAsString(),
-                    campos.get("tipoSalida").getAsString(),
-                    campos.get("nombreArchivoHTML").getAsString(),
-                    campos.get("nombrePlantillaHTML").getAsString()
-                );
+            String datos = Files.readString(
+                Path.of("config.json")
+            );
 
-                return config;
-            }
+            JsonArray arreglo =
+                JsonParser.parseString(datos).getAsJsonArray();
 
-            throw new RuntimeException("Configuracion vacia");
+            JsonObject objeto =
+                arreglo.get(0).getAsJsonObject();
 
-        }catch(Exception e){
-            String mensaje = "Error al leer la configuracion";
-            throw new RuntimeException(mensaje, e);
+            String tipoEntrada =
+                objeto.get("tipoEntrada").getAsString();
+
+            String nombreArchivo =
+                objeto.get("nombreArchivo").getAsString();
+
+            String tipoSalida =
+                objeto.get("tipoSalida").getAsString();
+
+            String nombreArchivoHTML =
+                objeto.get("nombreArchivoHTML").getAsString();
+
+            String nombrePlantillaHTML =
+                objeto.get("nombrePlantillaHTML").getAsString();
+
+            String dbDatabase =
+                objeto.get("DB_Database").getAsString();
+
+            String dbUser =
+                objeto.get("DB_User").getAsString();
+
+            String dbPassword =
+                objeto.get("DB_Password").getAsString();
+
+            return new Configuracion(
+                tipoEntrada,
+                nombreArchivo,
+                tipoSalida,
+                nombreArchivoHTML,
+                nombrePlantillaHTML,
+                dbDatabase,
+                dbUser,
+                dbPassword
+            );
+
+        } catch (Exception e) {
+            throw new RuntimeException(
+                "Error al leer la configuracion", e
+            );
         }
     }
 }

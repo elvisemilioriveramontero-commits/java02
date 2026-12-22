@@ -1,10 +1,15 @@
 package vic.infraestructura;
 
-import java.util.List;
 import vic.dominio.Medicina;
+import java.util.List;
 
-public interface MedicinaRepositorio{
+public interface MedicinaRepositorio {
 
-   public List<Medicina> getAll();
+    List<Medicina> getAll();
 
+    default boolean grabar(Medicina medicina) {
+        throw new UnsupportedOperationException(
+            "Este repositorio no permite grabar medicinas"
+        );
+    }
 }

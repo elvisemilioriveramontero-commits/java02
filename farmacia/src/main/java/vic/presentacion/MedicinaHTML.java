@@ -1,18 +1,21 @@
 package vic.presentacion;
 
-import java.util.List;
 import vic.dominio.Medicina;
+import vic.dominio.Configuracion;
+import vic.aplicacion.ConfiguracionFactory;
+import java.util.List;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.charset.StandardCharsets;
 
-public class MedicinaHTML implements MedicinaSalida{
+public class MedicinaHTML implements MedicinaSalida {
 
     @Override
-    public void show(List<Medicina> lista){
+    public void show(List<Medicina> lista) {
 
         String tabla = "<table>";
 
-        for(Medicina medicina : lista){
+        for (Medicina medicina : lista) {
 
             String codigo = medicina.getCodigo();
             String nombre = medicina.getNombre();
@@ -29,15 +32,21 @@ public class MedicinaHTML implements MedicinaSalida{
 
         tabla += "</table>";
 
-        try{
-            String plantilla = Files.readString(Path.of("plantillaHTML.txt"));
+        try {
+            Configuracion config = ConfiguracionFactory.get();
 
-            plantilla = plantilla.replace("</listaMedicinas>", tabla);
+            String plantilla = Files.readString(
+                Path.of(config.getNombrePlantillaHTML()));
 
-            Files.writeString(Path.of("salida.html"), plantilla);
+            plantilla = plantilla.replace("</ListaMedicinas>", tabla);
 
-        }catch(Exception e){
-            throw new RuntimeException(e);
+            Files.writeString(
+                Path.of(config.getNombreArchivoHTML()),
+                plantilla, StandardCharsets.UTF_8);
+
+        } catch (Exception e) {
+            String mensaje = "Error al generar archivos de salida HTML";
+            throw new RuntimeException(mensaje, e);
         }
     }
 }

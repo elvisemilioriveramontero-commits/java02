@@ -1,25 +1,41 @@
 package vic.aplicacion;
 
-import vic.infraestructura.MedicinaRepositorio;
 import vic.infraestructura.MedicinaRepositorioTXT;
 import vic.infraestructura.MedicinaRepositorioJSON;
+import vic.infraestructura.MedicinaRepositorioDB;
+import vic.infraestructura.MedicinaRepositorio;
+import vic.dominio.Configuracion;
 
-public class MedicinaRepositorioFactory{
+public class MedicinaRepositorioFactory {
 
-    public static MedicinaRepositorio get(String tipoArchivo, String nombreArchivo){
+    public static MedicinaRepositorio get(Configuracion config) {
 
-        switch(tipoArchivo){
+        switch (config.getTipoEntrada()) {
 
             case "TXT" -> {
-                return new MedicinaRepositorioTXT(nombreArchivo);
+                return new MedicinaRepositorioTXT(
+                    config.getNombreArchivo()
+                );
             }
 
             case "JSON" -> {
-                return new MedicinaRepositorioJSON(nombreArchivo);
+                return new MedicinaRepositorioJSON(
+                    config.getNombreArchivo()
+                );
+            }
+
+            case "DB" -> {
+                return new MedicinaRepositorioDB(
+                    config.getDB_Database(),
+                    config.getDB_User(),
+                    config.getDB_Password()
+                );
             }
 
             default -> {
-                throw new RuntimeException("Error al crear el repositorio");
+                throw new RuntimeException(
+                    "El tipo de entrada no está contemplado"
+                );
             }
         }
     }

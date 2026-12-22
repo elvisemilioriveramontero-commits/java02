@@ -8,7 +8,7 @@
 
     <h1>Lista de medicinas</h1>
 
-    </listaMedicinas>
+    </ListaMedicinas>
 
 </body>
 </html>
