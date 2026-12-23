@@ -1,6 +1,7 @@
 package vic.aplicacion;
 
 import vic.dominio.Configuracion;
+import vic.infraestructura.LectorPokemon;
 import vic.presentacion.SalidaPokemon;
 import vic.presentacion.SalidaConsola;
 import vic.presentacion.SalidaHTML;
@@ -10,6 +11,13 @@ import vic.presentacion.PokemonVentana;
 public class PokemonSalidaFactory {
 
     public static SalidaPokemon get(Configuracion config) {
+        return get(config, null);
+    }
+
+    public static SalidaPokemon get(
+        Configuracion config,
+        LectorPokemon repo
+    ) {
 
         switch (config.getTipoSalida()) {
 
@@ -29,7 +37,7 @@ public class PokemonSalidaFactory {
             }
 
             case "VENTANA" -> {
-                return new PokemonVentana();
+                return new PokemonVentana(repo);
             }
 
             default -> {

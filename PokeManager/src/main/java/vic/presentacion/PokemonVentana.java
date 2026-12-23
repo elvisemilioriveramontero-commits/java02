@@ -1,12 +1,26 @@
 package vic.presentacion;
 
 import vic.dominio.Pokemon;
+import vic.infraestructura.LectorPokemon;
 import java.util.List;
 import javax.swing.*;
 import java.awt.BorderLayout;
 
 public class PokemonVentana implements SalidaPokemon {
 
+    // Atributos
+    private LectorPokemon repo;
+
+    // Constructores
+    public PokemonVentana() {
+        this(null);
+    }
+
+    public PokemonVentana(LectorPokemon repo) {
+        this.repo = repo;
+    }
+
+    // Metodos
     @Override
     public void mostrar(List<Pokemon> pokemones) {
 
@@ -14,7 +28,8 @@ public class PokemonVentana implements SalidaPokemon {
 
             JFrame ventana = new JFrame("PokeManager");
 
-            PokemonTabla tabla = new PokemonTabla(pokemones);
+            PokemonTabla tabla =
+                new PokemonTabla(pokemones);
 
             PokemonFormulario formulario =
                 new PokemonFormulario();
@@ -38,6 +53,48 @@ public class PokemonVentana implements SalidaPokemon {
             );
 
             ventana.setLocationRelativeTo(null);
+
+            // Configurar el evento click de la tabla
+            tabla.getTabla().getSelectionModel()
+                .addListSelectionListener(
+                    e -> {
+                        if (!e.getValueIsAdjusting()) {
+
+                            Pokemon pokemon =
+                                tabla.getPokemonSeleccionado();
+
+                            if (pokemon != null) {
+                                formulario.cargarDatos(pokemon);
+                            }
+                        }
+                    }
+                );
+
+            // Configurar el evento click del boton Grabar
+            formulario.getBtnGrabar().setEnabled(repo != null);
+
+            formulario.getBtnGrabar().addActionListener(
+                e -> {
+
+                    try {
+
+                        Pokemon pokemon =
+                            formulario.leerDatos();
+
+                        if (repo.grabar(pokemon)) {
+
+                            JOptionPane.showMessageDialog(
+                                ventana,
+                                "Pokemon grabado correctamente"
+                            );
+                        }
+
+                    } catch (Exception ex) {
+
+                        mostrarError(ex.getMessage());
+                    }
+                }
+            );
 
             ventana.setVisible(true);
         });

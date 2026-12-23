@@ -19,15 +19,20 @@ public class App {
 
         try {
 
-            Configuracion config = ConfiguracionFactory.get();
+            Configuracion config =
+                ConfiguracionFactory.get();
 
-            String nombreArchivo = config.getNombreArchivo();
+            String nombreArchivo =
+                config.getNombreArchivo();
 
-            salida = PokemonSalidaFactory.get(config);
+            LectorPokemon repo =
+                PokemonRepositorioFactory.get(config);
 
-            LectorPokemon repo = PokemonRepositorioFactory.get(config);
+            salida =
+                PokemonSalidaFactory.get(config, repo);
 
-            List<Pokemon> lista = repo.leer(nombreArchivo);
+            List<Pokemon> lista =
+                repo.leer(nombreArchivo);
 
             salida.mostrar(lista);
 
@@ -39,7 +44,9 @@ public class App {
 
             } catch (Exception errorSalida) {
 
-                System.err.println(errorSalida.getMessage());
+                System.err.println(
+                    errorSalida.getMessage()
+                );
             }
         }
     }

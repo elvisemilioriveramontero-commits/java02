@@ -4,28 +4,40 @@ import vic.dominio.Pokemon;
 import java.util.List;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import java.awt.BorderLayout;
 
 public class PokemonTabla {
 
-    private JPanel panel;
+    // Atributos
+    private JScrollPane panel;
     private JTable tabla;
-    private DefaultTableModel modelo;
+    private List<Pokemon> pokemones;
 
-    public PokemonTabla(List<Pokemon> lista) {
+    // Constructor
+    public PokemonTabla(List<Pokemon> pokemones) {
+
+        this.pokemones = pokemones;
 
         String[] columnas = {
-            "Codigo", "Nombre", "Tipo", "Nivel", "Ataque"
+            "Codigo",
+            "Nombre",
+            "Tipo",
+            "Nivel",
+            "Ataque"
         };
 
-        modelo = new DefaultTableModel(columnas, 0) {
-            @Override
-            public boolean isCellEditable(int fila, int columna) {
-                return false;
-            }
-        };
+        DefaultTableModel modelo =
+            new DefaultTableModel(columnas, 0) {
 
-        for (Pokemon pokemon : lista) {
+                @Override
+                public boolean isCellEditable(
+                    int fila, int columna
+                ) {
+                    return false;
+                }
+            };
+
+        // Cargar los datos en la tabla
+        for (Pokemon pokemon : pokemones) {
 
             Object[] fila = {
                 pokemon.getCodigo(),
@@ -38,14 +50,31 @@ public class PokemonTabla {
             modelo.addRow(fila);
         }
 
-        tabla = new JTable(modelo);
+        this.tabla = new JTable(modelo);
 
-        panel = new JPanel(new BorderLayout());
-
-        panel.add(new JScrollPane(tabla), BorderLayout.CENTER);
+        this.panel = new JScrollPane(tabla);
     }
 
-    public JPanel getPanel() {
+    // Metodos getters
+    public JScrollPane getPanel() {
         return panel;
+    }
+
+    public JTable getTabla() {
+        return tabla;
+    }
+
+    // Obtener el Pokemon seleccionado
+    public Pokemon getPokemonSeleccionado() {
+
+        int fila = tabla.getSelectedRow();
+
+        if (fila == -1) {
+            return null;
+        }
+
+        return pokemones.get(
+            tabla.convertRowIndexToModel(fila)
+        );
     }
 }

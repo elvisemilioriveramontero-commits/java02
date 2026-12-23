@@ -1,10 +1,12 @@
 package vic.presentacion;
 
+import vic.dominio.Pokemon;
 import javax.swing.*;
 import java.awt.*;
 
 public class PokemonFormulario {
 
+    // Atributos
     private JPanel panel;
 
     private JTextField txtCodigo;
@@ -16,6 +18,7 @@ public class PokemonFormulario {
     private JButton btnGrabar;
     private JButton btnBorrar;
 
+    // Constructor
     public PokemonFormulario() {
 
         txtCodigo = new JTextField(12);
@@ -69,7 +72,58 @@ public class PokemonFormulario {
         panel.add(formulario, BorderLayout.NORTH);
     }
 
+    // Metodos getters
     public JPanel getPanel() {
         return panel;
+    }
+
+    public JButton getBtnGrabar() {
+        return btnGrabar;
+    }
+
+    public JButton getBtnBorrar() {
+        return btnBorrar;
+    }
+
+    // Metodo para leer datos del formulario
+    public Pokemon leerDatos() {
+
+        String codigo = this.txtCodigo.getText();
+        String nombre = this.txtNombre.getText();
+        String tipo = this.txtTipo.getText();
+
+        int nivel = Integer.parseInt(
+            this.txtNivel.getText()
+        );
+
+        int ataque = Integer.parseInt(
+            this.txtAtaque.getText()
+        );
+
+        Pokemon pokemon = new Pokemon(
+            codigo,
+            nombre,
+            tipo,
+            nivel,
+            ataque
+        );
+
+        return pokemon;
+    }
+
+    // Metodo para cargar datos al formulario
+    public void cargarDatos(Pokemon pokemon) {
+
+        this.txtCodigo.setText(pokemon.getCodigo());
+        this.txtNombre.setText(pokemon.getNombre());
+        this.txtTipo.setText(pokemon.getTipo());
+
+        this.txtNivel.setText(
+            String.valueOf(pokemon.getNivel())
+        );
+
+        this.txtAtaque.setText(
+            String.valueOf(pokemon.getAtaque())
+        );
     }
 }
